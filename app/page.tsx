@@ -25,6 +25,8 @@ import AST from '../assets/project_images/lang_detect/AST.png';
 import metrics from '../assets/project_images/lang_detect/metrics.png';
 import plots from '../assets/project_images/lang_detect/plots.png';
 import spotParking from '../assets/project_images/spot-parking-architecture.png';
+import kitchenfrontDiscover from '../assets/project_images/kitchenfront/discover.png';
+import salonInventoryChat from '../assets/project_images/salon-inventory/chat.png';
 import React from 'react';
 import { ProjectMarkdownDialog } from '@/components/project-markdown-dialog';
 
@@ -74,6 +76,40 @@ export default function Home() {
 
   const projectGroups: ProjectGroup[] = [
     {
+      label: 'Personal Projects',
+      projects: [
+        {
+          title: 'Apache Airflow Project',
+          description:
+            'Personal Data Engineering project using Apache Airflow and Spark to take data from the Starlink free API, process their satellite data, and store it in S3',
+          github_url: 'https://github.com/brayway05/pipeline_project',
+          images: [],
+          customComponent: S3FileViewer,
+        },
+        {
+          title: 'Salon Inventory Agent',
+          description:
+            'Mastra-powered AI assistant for salon hair color inventory: natural-language stock updates, PostgreSQL-backed data, Open WebUI chat, hybrid Raspberry Pi and AWS deployment over WireGuard.',
+          images: [salonInventoryChat],
+          markdownPublicPath: '/projects/salon-inventory.md',
+        },
+        {
+          title: 'KitchenFront (Startup MVP)',
+          description:
+            'Marketplace MVP for home-run kitchens: consumers discover vendors on a map and place orders; sellers manage menus, orders, and analytics. Next.js + Supabase Auth with consumer/seller roles.',
+          images: [kitchenfrontDiscover],
+          markdownPublicPath: '/projects/kitchenfront.md',
+        },
+        {
+          title: 'Home Camera Dashboard',
+          description:
+            'Private camera dashboard with LiveKit WHIP streaming from a Pi Zero + Pi 5 bridge, plus YOLO11n cat detection on a gaming PC GPU that saves snapshots to Supabase. Full home LAN architecture.',
+          images: [],
+          markdownPublicPath: '/projects/home-camera-dashboard.md',
+        },
+      ],
+    },
+    {
       label: 'School-Related Projects',
       projects: [
         {
@@ -100,26 +136,6 @@ export default function Home() {
           description: 'Language classification using deep learning techniques',
           github_url: 'https://github.com/brayway05/language-classification',
           images: [AST, metrics, plots],
-        },
-      ],
-    },
-    {
-      label: 'Personal Projects',
-      projects: [
-        {
-          title: 'Apache Airflow Project',
-          description:
-            'Personal Data Engineering project using Apache Airflow and Spark to take data from the Starlink free API, process their satellite data, and store it in S3',
-          github_url: 'https://github.com/brayway05/pipeline_project',
-          images: [],
-          customComponent: S3FileViewer,
-        },
-        {
-          title: 'Salon Inventory Agent',
-          description:
-            'Mastra-powered AI assistant for salon hair color inventory: natural-language stock updates, PostgreSQL-backed data, Open WebUI chat, hybrid Raspberry Pi and AWS deployment over WireGuard.',
-          images: [],
-          markdownPublicPath: '/projects/salon-inventory.md',
         },
       ],
     },
@@ -290,7 +306,7 @@ export default function Home() {
                                 })
                               }
                             >
-                              See more
+                              Read More
                             </Button>
                           )}
                         </div>

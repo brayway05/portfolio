@@ -3,6 +3,7 @@
 import * as React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { MermaidDiagram, MermaidRenderContext } from '@/components/mermaid-diagram';
 import {
   Dialog,
   DialogContent,
@@ -58,7 +59,7 @@ export function ProjectMarkdownDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[85vh] max-w-3xl flex-col gap-0 overflow-hidden p-0 sm:max-w-3xl">
+      <DialogContent className="flex max-h-[85vh] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:max-w-5xl">
         <DialogHeader className="shrink-0 border-b px-6 py-4 text-left">
           <DialogTitle className="text-xl">{title}</DialogTitle>
         </DialogHeader>
@@ -75,9 +76,27 @@ export function ProjectMarkdownDialog({
             </div>
           )}
           {!error && markdown !== null && (
-            <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:scroll-mt-4 prose-a:text-primary prose-th:border prose-td:border prose-th:px-2 prose-td:px-2 prose-th:py-1 prose-td:py-1">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
-            </div>
+            <MermaidRenderContext.Provider value={open}>
+              <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:scroll-mt-4 prose-a:text-primary prose-th:border prose-td:border prose-th:px-2 prose-td:px-2 prose-th:py-1 prose-td:py-1">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    code({ className, children }) {
+                      const content = String(children).replace(/\n$/, '');
+                      if (className === 'language-mermaid') {
+                        return <MermaidDiagram chart={content} />;
+                      }
+                      return <code className={className}>{children}</code>;
+                    },
+                    pre({ children }) {
+                      return <>{children}</>;
+                    },
+                  }}
+                >
+                  {markdown}
+                </ReactMarkdown>
+              </div>
+            </MermaidRenderContext.Provider>
           )}
         </div>
       </DialogContent>
