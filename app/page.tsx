@@ -79,6 +79,13 @@ export default function Home() {
       label: 'Personal Projects',
       projects: [
         {
+          title: 'Home Camera Dashboard 2.0 (Frigate NVR)',
+          description:
+            'Local Frigate NVR on a Raspberry Pi 5: Pi Zero CSI plus two Thingino Wyze Cam v3s, one go2rtc pull each, motion clips on a USB SSD, Tailscale HTTPS for remote view and two-way talk.',
+          images: [],
+          markdownPublicPath: '/projects/home-camera-dashboard-2.md',
+        },
+        {
           title: 'Apache Airflow Project',
           description:
             'Personal Data Engineering project using Apache Airflow and Spark to take data from the Starlink free API, process their satellite data, and store it in S3',
