@@ -97,11 +97,13 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
           <div>
             <p className="mb-6 whitespace-pre-line text-lg text-muted-foreground">{content.bio}</p>
-            <Button asChild>
-              <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer">
-                Download CV
-              </a>
-            </Button>
+            {content.resumeUrl && (
+              <Button asChild>
+                <a href={content.resumeUrl} target="_blank" rel="noopener noreferrer">
+                  Download CV
+                </a>
+              </Button>
+            )}
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
               <a
                 href="#projects"

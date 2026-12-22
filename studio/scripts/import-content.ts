@@ -4,8 +4,8 @@
 //   npx sanity exec scripts/import-content.ts --with-user-token
 //   npx sanity exec scripts/import-content.ts -- --dry-run <folder>   (writes images locally only)
 //
-// The dataset is public, so email, Facebook and the resume (which lists contact details)
-// are deliberately left out, and all image metadata is stripped before upload.
+// The dataset is public, so the email and Facebook links are deliberately left out and all
+// image metadata is stripped before upload. The resume is uploaded as is.
 import fs from 'node:fs'
 import path from 'node:path'
 import {getCliClient} from 'sanity/cli'
@@ -243,6 +243,16 @@ async function uploadImage({file, alt}: ImageInput, key?: string) {
   }
 }
 
+async function uploadResume() {
+  if (DRY_RUN_DIR) return null
+  const body = fs.readFileSync(path.join(ROOT, 'public/files/resume.pdf'))
+  const asset = await client.assets.upload('file', body, {
+    filename: 'resume.pdf',
+    contentType: 'application/pdf',
+  })
+  return {_type: 'file' as const, asset: {_type: 'reference' as const, _ref: asset._id}}
+}
+
 /** Runs tasks a few at a time to stay well under API rate limits. */
 async function inBatches<T>(items: T[], run: (item: T) => Promise<void>, size = 6) {
   const queue = [...items]
@@ -281,6 +291,7 @@ async function run() {
     tagline: 'Software Engineer | AI Engineer',
     bio: "I love building things and having real-world impact. Some of the topics that I'm most interested in are networking, machine learning, and computer vision. Here are some of my personal projects!",
     profilePhoto,
+    resume: await uploadResume(),
     socialLinks: [],
   })
   const links = [

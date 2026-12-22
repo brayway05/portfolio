@@ -16,10 +16,16 @@ export const siteSettings = defineType({
       fields: [defineField({name: 'alt', title: 'Alternative Text', type: 'string'})],
     }),
     defineField({
+      name: 'resume',
+      type: 'file',
+      description: 'PDF opened by the "Download CV" button. Anyone can read it, including contact details.',
+      options: {accept: 'application/pdf'},
+    }),
+    defineField({
       name: 'socialLinks',
       type: 'array',
       description:
-        'This dataset is public. Email, Facebook and the resume are kept in the site code instead.',
+        'This dataset is public. Email and Facebook links are kept in the site code instead.',
       of: [
         defineArrayMember({
           type: 'object',

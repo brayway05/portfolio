@@ -40,6 +40,7 @@ export interface SiteContent {
   tagline: string | null;
   bio: string | null;
   profilePhoto: SiteImage | null;
+  resumeUrl: string | null;
   socialLinks: { platform: string; url: string }[];
   projects: Project[];
   companies: { id: string; name: string }[];
@@ -56,7 +57,7 @@ interface RawImage {
 
 type RawContent = {
   settings:
-    | (Pick<SiteContent, 'name' | 'tagline' | 'bio'> & {
+    | (Pick<SiteContent, 'name' | 'tagline' | 'bio' | 'resumeUrl'> & {
         profilePhoto: RawImage | null;
         socialLinks: SiteContent['socialLinks'] | null;
       })
@@ -74,6 +75,7 @@ const CONTENT_QUERY = `{
     tagline,
     bio,
     "profilePhoto": select(defined(profilePhoto.asset) => profilePhoto{"key": asset._ref, alt, ${IMAGE_FIELDS}}),
+    "resumeUrl": resume.asset->url,
     socialLinks[]{platform, url}
   },
   "projects": *[_type == "project"] | order(coalesce(order, 9999) asc, _createdAt desc){
