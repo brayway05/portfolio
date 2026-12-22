@@ -10,7 +10,7 @@ export const photo = defineType({
       name: 'image',
       type: 'image',
       description:
-        'Upload the WebP made by "npm run photos", not the original: originals can contain GPS data.',
+        'Upload the copy "npm run photos" puts in photos-ready/, not the original: originals can contain GPS data.',
       validation: (rule) => rule.required(),
     }),
     defineField({

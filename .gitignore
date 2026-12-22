@@ -3,8 +3,6 @@ node_modules/
 dist/
 .next
 out/
-# Full-size photo originals (may contain GPS data). Only processed WebPs are committed.
+# Photos live in Sanity. Originals may contain GPS data; photos-ready/ holds the stripped copies to upload.
 photos-originals/
-public/photos/**/*.*
-!public/photos/**/*.webp
-!public/photos/**/.gitkeep
+photos-ready/
