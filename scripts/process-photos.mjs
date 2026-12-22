@@ -1,8 +1,8 @@
 // Usage: npm run photos
 //
-// Drop photos into public/photos/film or public/photos/digital, then run this.
-// Originals are moved to photos-originals/ (gitignored) and a resized WebP with
-// no metadata (GPS, camera info) is written to public/photos/ for the site.
+// Drop photos into photos-originals/film or photos-originals/digital, then run this.
+// A resized WebP with no metadata (GPS, camera info) is written to photos-ready/.
+// Upload that copy in Sanity Studio, never the original: the dataset is public.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -43,25 +43,15 @@ async function convert(source, target) {
 
 let failed = false;
 for (const folder of ['film', 'digital']) {
-  const publicDir = path.join(ROOT, 'public', 'photos', folder);
+  const readyDir = path.join(ROOT, 'photos-ready', folder);
   const originalsDir = path.join(ROOT, 'photos-originals', folder);
-  fs.mkdirSync(publicDir, { recursive: true });
+  fs.mkdirSync(readyDir, { recursive: true });
   fs.mkdirSync(originalsDir, { recursive: true });
-
-  for (const file of list(publicDir, INPUT)) {
-    const clash = list(originalsDir, INPUT).find((f) => stem(f).toLowerCase() === stem(file).toLowerCase());
-    if (clash) {
-      console.error(`! ${folder}/${file}: an original named ${clash} already exists; rename one and rerun`);
-      failed = true;
-      continue;
-    }
-    fs.renameSync(path.join(publicDir, file), path.join(originalsDir, file));
-  }
 
   let converted = 0;
   const originals = list(originalsDir, INPUT);
   for (const file of originals) {
-    const target = path.join(publicDir, `${stem(file)}.webp`);
+    const target = path.join(readyDir, `${stem(file)}.webp`);
     if (fs.existsSync(target)) continue;
     try {
       await convert(path.join(originalsDir, file), target);
