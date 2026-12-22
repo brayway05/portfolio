@@ -6,29 +6,16 @@ import { Camera, Film, Youtube } from 'lucide-react';
 import { TreasureMapBackground } from '@/components/treasure-map-background';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-
-export interface Photo {
-  src: string;
-  alt: string;
-  width?: number;
-  height?: number;
-}
-
-export interface PhotoCollections {
-  film: Photo[];
-  digital: Photo[];
-}
-
-const YOUTUBE_URL = 'https://www.youtube.com/@nedyarbdrums';
+import type { SiteContent, SiteImage } from '@/lib/sanity';
 
 function PhotoGrid({
   photos,
   emptyLabel,
   onSelect,
 }: {
-  photos: Photo[];
+  photos: SiteImage[];
   emptyLabel: string;
-  onSelect: (photo: Photo) => void;
+  onSelect: (photo: SiteImage) => void;
 }) {
   if (photos.length === 0) {
     return <p className="py-16 text-center text-lg text-muted-foreground">{emptyLabel}</p>;
@@ -37,7 +24,7 @@ function PhotoGrid({
     <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
       {photos.map((photo) => (
         <button
-          key={photo.src}
+          key={photo.key}
           type="button"
           onClick={() => onSelect(photo)}
           className="mb-4 block w-full overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -58,8 +45,14 @@ function PhotoGrid({
   );
 }
 
-export function PhotographySection({ photos }: { photos: PhotoCollections }) {
-  const [selected, setSelected] = React.useState<Photo | null>(null);
+export function PhotographySection({
+  photos,
+  youtubeUrl,
+}: {
+  photos: SiteContent['photos'];
+  youtubeUrl?: string;
+}) {
+  const [selected, setSelected] = React.useState<SiteImage | null>(null);
 
   return (
     <section id="photography" className="dark relative overflow-hidden bg-black text-foreground">
@@ -70,15 +63,17 @@ export function PhotographySection({ photos }: { photos: PhotoCollections }) {
           <p className="text-lg text-muted-foreground">
             Some of my favorite shots on film and digital.
           </p>
-          <Link
-            href={YOUTUBE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-3 text-left font-medium underline-offset-4 hover:underline lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:max-w-[210px]"
-          >
-            <Youtube className="h-10 w-10 shrink-0 text-red-600" aria-hidden="true" />
-            See my Drumming YouTube channel!
-          </Link>
+          {youtubeUrl && (
+            <Link
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-3 text-left font-medium underline-offset-4 hover:underline lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:max-w-[210px]"
+            >
+              <Youtube className="h-10 w-10 shrink-0 text-red-600" aria-hidden="true" />
+              See my Drumming YouTube channel!
+            </Link>
+          )}
         </div>
 
         <Tabs defaultValue="film" className="w-full">
@@ -117,7 +112,7 @@ export function PhotographySection({ photos }: { photos: PhotoCollections }) {
           {selected && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={selected.src}
+              src={selected.fullSrc}
               alt={selected.alt}
               className="max-h-[85vh] w-full rounded-lg object-contain"
             />
